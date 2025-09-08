@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18dba2faac0e4599ad55129d7e31fd01, type: 3}
+  m_Name: GamePhysicsSettings
+  m_EditorClassIdentifier: 
+  m_layerJsonFile: {fileID: 0}
+  m_Gravity: {x: 0, y: -9.81, z: 0}
+  m_bounceThreshold: 2
+  m_defaultMaxDepenetrationVelocity: 10
+  m_sleepThreshold: 0.005
+  m_defaultContactOffset: 0.01
+  m_defaultSolverIterations: 6
+  m_defaultSolverVelocityIterations: 1
+  m_queriesHitBackfaces: 0
+  m_queriesHitTriggers: 1
+  m_autoSimulation: 1
+  m_autoSyncTransforms: 0
+  m_reuseCollisionCallbacks: 1

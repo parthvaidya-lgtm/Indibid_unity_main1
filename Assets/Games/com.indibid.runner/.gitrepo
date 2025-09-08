@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = git@github.com:dirtcubeinteractive/com.indibid.runner.git
+	branch = master
+	commit = ec4ad4d5bf7de52b2a50cbce4ee9f167fe4fb3fc
+	parent = 6b0533c3d4838d53ecfdcdc085832d4c759f9839
+	method = merge
+	cmdver = 0.4.5

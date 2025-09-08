@@ -1,0 +1,16 @@
+{
+    "name": "EventSystem",
+    "rootNamespace": "",
+    "references": [
+        "GUID:43bfec7f58407784fbc0a2f312d1b17d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

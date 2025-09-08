@@ -1,0 +1,22 @@
+{
+    "name": "UIView",
+    "rootNamespace": "",
+    "references": [
+        "GUID:40de74d1b12787640babad8e3e4b925c",
+        "GUID:1040f7337edfb5c4989fece0d22136db",
+        "GUID:43bfec7f58407784fbc0a2f312d1b17d",
+        "GUID:3ac92c11bd89c474d8c433c204b519fa",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:4a1cb1490dc4df8409b2580d6b44e75e",
+        "GUID:d835c004d884042ffa612bc1de7f01af"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

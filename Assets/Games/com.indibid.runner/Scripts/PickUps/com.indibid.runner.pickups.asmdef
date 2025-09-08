@@ -1,0 +1,19 @@
+{
+    "name": "PickUps",
+    "rootNamespace": "",
+    "references": [
+        "GUID:1040f7337edfb5c4989fece0d22136db",
+        "GUID:43bfec7f58407784fbc0a2f312d1b17d",
+        "GUID:4a1cb1490dc4df8409b2580d6b44e75e",
+        "GUID:b94a1c673e7bfea4ebba04b756a26be8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

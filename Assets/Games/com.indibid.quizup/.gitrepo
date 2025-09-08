@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = git@github.com:dirtcubeinteractive/com.indibid.quizup.git
+	branch = master
+	commit = 75fee4e5bf193531a19d25cdca821c811666b71b
+	parent = 711e6490df99823ee48e56b30fa7609a058c9f9b
+	method = merge
+	cmdver = 0.4.5

@@ -1,0 +1,18 @@
+{
+    "name": "IndibidSdk.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:d835c004d884042ffa612bc1de7f01af"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
