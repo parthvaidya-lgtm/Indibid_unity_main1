@@ -55,13 +55,47 @@ namespace Indibid.Main
             IBDebug.Log($"{GetType().Name}: Bundle load progress -- {progress}");
             IBEventHandler.ExecuteEvent(IBMainEvents.k_OnBundleLoadProgress, progress);
         }
+        //private void OnBundleLoadComplete(AssetBundle bundle)
+        //{
+        //    IBDebug.Log($"{GetType().Name}: Bundle load complete. Loading game...");
+        //    IBEventHandler.ExecuteEvent(IBMainEvents.k_OnBundleLoadComplete);
+        //    var scenePaths = bundle.GetAllScenePaths();
+        //    var path = scenePaths.FirstOrDefault(s => s.Contains(IBSceneNames.GAME_SCENE));
+        //    SceneManager.LoadSceneAsync(Path.GetFileNameWithoutExtension(path));
+        //}
+
         private void OnBundleLoadComplete(AssetBundle bundle)
         {
             IBDebug.Log($"{GetType().Name}: Bundle load complete. Loading game...");
             IBEventHandler.ExecuteEvent(IBMainEvents.k_OnBundleLoadComplete);
+
             var scenePaths = bundle.GetAllScenePaths();
-            var path = scenePaths.FirstOrDefault(s => s.Contains(IBSceneNames.GAME_SCENE));
-            SceneManager.LoadSceneAsync(Path.GetFileNameWithoutExtension(path));
+
+            if (scenePaths == null || scenePaths.Length == 0)
+            {
+                OnBundleLoadError("AssetBundle contains no scenes.");
+                return;
+            }
+
+            foreach (var p in scenePaths)
+                IBDebug.Log($"{GetType().Name}: Scene in bundle -> {p}");
+
+            // Force HomeScreen if present
+            string chosenPath = scenePaths
+                .FirstOrDefault(s => s.IndexOf("HomeScreen", StringComparison.OrdinalIgnoreCase) >= 0);
+
+            // If not found, fallback to IBSceneNames.GAME_SCENE
+            if (string.IsNullOrEmpty(chosenPath))
+                chosenPath = scenePaths
+                    .FirstOrDefault(s => s.IndexOf(IBSceneNames.GAME_SCENE, StringComparison.OrdinalIgnoreCase) >= 0);
+
+            // If still not found, fallback to the first scene
+            if (string.IsNullOrEmpty(chosenPath))
+                chosenPath = scenePaths[0];
+
+            string sceneName = Path.GetFileNameWithoutExtension(chosenPath);
+            IBDebug.Log($"{GetType().Name}: Loading scene '{sceneName}' from '{chosenPath}'.");
+            SceneManager.LoadSceneAsync(sceneName);
         }
         private void OnBundleLoadError(string error)
         {
@@ -84,10 +118,13 @@ namespace Indibid.Main
         {
             if (!Application.isPlaying)
                 return;
+            string subDir;
 #if UNITY_IOS
-            string subDir = "iOS";
+    subDir = "iOS";
 #elif UNITY_ANDROID
-            string subDir = "Android";
+    subDir = "Android";
+#else
+            subDir = "Android"; // fallback for Editor/other platforms
 #endif
             // TODO: When remote loading is implemented remove path construction and simply use path/bundle name as is
             string bundleNameFull = $"indibid_{bundleName.ToLower()}_{subDir.ToLower()}.bundle";
